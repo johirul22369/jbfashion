@@ -1,0 +1,640 @@
+```html
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14161a">
+<title>JB Fashion — ফ্যাশন ও ইলেকট্রনিক্স</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#121316;--card:#1b1d22;--line:#2d3038;--tx:#f3efe8;--mut:#a5a39d;--ac:#e9b44c;--ok:#3ecf8e;--bad:#ff6b6b;--w:300px}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--bg);color:var(--tx);font-family:'Hind Siliguri','Noto Sans Bengali',system-ui,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+input,select,textarea{font:inherit;color:inherit}
+.app{height:100vh;height:100dvh;display:flex;flex-direction:column}
+
+/* ---------- Header ---------- */
+.top{display:flex;align-items:center;justify-content:space-between;padding:max(8px,env(safe-area-inset-top)) 14px 8px;background:#14161a;border-bottom:1px solid var(--line);z-index:5}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:17px;letter-spacing:.3px}
+.mono{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,#f3d089,#c98f1d);color:#1a1405;font-weight:800;font-size:14px}
+.tools{display:flex;gap:8px}
+.ib{position:relative;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#1f2228;border:1px solid var(--line)}
+.ib svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#badge{position:absolute;top:-6px;right:-6px;min-width:19px;height:19px;border-radius:10px;background:var(--ac);color:#1b1405;font-size:11px;font-weight:700;display:grid;place-items:center;padding:0 4px;transition:transform .3s}
+#badge.bump{transform:scale(1.55)}
+
+/* ---------- Layout ---------- */
+.main{flex:1;min-height:0;display:flex;flex-direction:column}
+.stage{position:relative;flex:1;min-height:0;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;
+ background:radial-gradient(55% 48% at 50% 52%,#4b515d 0%,#2c3038 52%,#16181c 100%)}
+.stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 18%,transparent 80%,rgba(0,0,0,.35))}
+.rod{position:absolute;left:0;right:0;top:16px;height:9px;z-index:1;border-radius:5px;
+ background:linear-gradient(180deg,#f2f4f6 0%,#aab0b8 35%,#6c727a 70%,#3b3f45 100%);box-shadow:0 8px 14px rgba(0,0,0,.55)}
+.rod::before,.rod::after{content:"";position:absolute;top:-6px;width:14px;height:21px;border-radius:4px;background:linear-gradient(90deg,#50555c,#9aa0a8,#50555c)}
+.rod::before{left:6px}.rod::after{right:6px}
+#track{position:absolute;inset:0;z-index:2}
+.hang{position:absolute;left:0;top:calc(20.5px - var(--w)*.033);width:var(--w);transform-origin:50% calc(var(--w)*.033);will-change:transform;pointer-events:auto}
+.hanger svg,.art svg{display:block;width:100%;height:auto;overflow:visible}
+.prod{position:relative;filter:drop-shadow(0 16px 14px rgba(0,0,0,.5))}
+.hang.cloth .prod{margin-top:-19.3%}
+.hang.cord .prod{margin-top:-5.3%}
+.hanger{position:relative;z-index:1}.prod{z-index:2}
+.photo{display:none;width:100%;aspect-ratio:300/340;object-fit:contain;transition:opacity .3s;pointer-events:none}
+.prod.hasimg .art{display:none}.prod.hasimg .photo{display:block}
+.art,.photo{transform-origin:50% 0}
+.prod.pop .art,.prod.pop .photo{animation:pop .45s ease}
+@keyframes pop{0%{transform:scale(.965);filter:brightness(1.35)}60%{transform:scale(1.015)}100%{transform:scale(1);filter:none}}
+.prod stop{transition:stop-color .35s}
+.nav{position:absolute;top:46%;z-index:6;width:42px;height:42px;border-radius:50%;background:rgba(20,22,26,.65);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(6px);font-size:22px;line-height:1;display:grid;place-items:center;transition:.2s}
+.nav:active{transform:scale(.9)}.nav.prev{left:10px}.nav.next{right:10px}.nav[disabled]{opacity:.25}
+.sbar{position:absolute;left:0;right:0;bottom:0;z-index:6;display:flex;justify-content:space-between;align-items:center;padding:8px 12px;gap:8px}
+.chips{display:flex;gap:6px}
+.chips button{padding:6px 12px;border-radius:99px;border:1px solid rgba(255,255,255,.18);background:rgba(20,22,26,.6);backdrop-filter:blur(6px);font-size:13px;color:#cfcdc7;transition:.25s}
+.chips button.on{background:var(--ac);color:#1b1405;border-color:var(--ac);font-weight:600}
+.dots{display:flex;gap:6px}
+.dots button{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.3);padding:0;transition:.3s}
+.dots button.on{background:var(--ac);width:20px;border-radius:4px}
+.hint{position:absolute;left:0;right:0;bottom:54px;text-align:center;font-size:12px;color:rgba(255,255,255,.6);z-index:5;pointer-events:none;transition:opacity .5s;animation:hint 1.8s ease-in-out infinite}
+.hint.off{opacity:0;animation:none}
+@keyframes hint{50%{transform:translateX(6px)}}
+
+/* ---------- Panel ---------- */
+.panel{background:linear-gradient(#1b1d22,#16181c);border-top:1px solid var(--line);padding:14px 16px calc(14px + env(safe-area-inset-bottom));overflow:auto;max-height:44dvh}
+.pt{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.cat{font-size:11px;color:var(--ac);font-weight:600;letter-spacing:.4px}
+h1{font-size:19px;line-height:1.25;font-weight:700;margin-top:2px}
+.price{font-size:21px;font-weight:700;color:var(--ac);white-space:nowrap}
+.feat{font-size:13px;color:var(--mut);line-height:1.55;margin-top:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
+.feat.open{display:block}
+.row{display:flex;align-items:center;gap:12px;margin-top:11px;flex-wrap:wrap}
+.lbl{font-size:13px;color:var(--mut);min-width:70px}.lbl b{color:var(--tx);font-weight:600}
+.sws{display:flex;gap:11px;flex-wrap:wrap}
+.sw{width:34px;height:34px;border-radius:50%;background:var(--sw);border:2px solid rgba(255,255,255,.2);box-shadow:inset 0 -6px 8px rgba(0,0,0,.25),inset 0 4px 6px rgba(255,255,255,.25);transition:.2s}
+.sw.on{outline:2px solid var(--ac);outline-offset:3px;transform:scale(1.08)}
+.szs{display:flex;gap:8px}
+.sz{min-width:46px;height:36px;border-radius:10px;border:1px solid var(--line);background:#1f2228;font-weight:600;transition:.2s}
+.sz.on{background:var(--ac);color:#1b1405;border-color:var(--ac)}
+.add{margin-top:14px;width:100%;height:48px;border-radius:14px;background:linear-gradient(135deg,#f3d089,#d9a032);color:#1b1405;font-weight:700;font-size:16px;box-shadow:0 8px 22px rgba(233,180,76,.25);transition:transform .15s}
+.add:active{transform:scale(.98)}
+.admin{display:none;margin-top:12px;padding:10px;border:1px dashed #5a5f6a;border-radius:12px;font-size:12px;color:var(--mut)}
+.admin.show{display:block}.admin button{margin:6px 6px 0 0;padding:6px 10px;border-radius:8px;background:#262a31;border:1px solid var(--line);color:var(--tx)}
+@media(min-width:900px){
+ .main{flex-direction:row}.panel{width:410px;max-height:none;border-top:0;border-left:1px solid var(--line);padding:26px 24px}
+ .feat{display:block;cursor:default}h1{font-size:23px}.nav{width:48px;height:48px}
+}
+
+/* ---------- Modals ---------- */
+.modal{position:fixed;inset:0;background:rgba(5,6,8,.68);backdrop-filter:blur(3px);display:none;align-items:flex-end;justify-content:center;z-index:50}
+.modal.open{display:flex;animation:fade .2s}
+.sheet{width:100%;max-width:540px;max-height:93dvh;background:#1a1c21;border-radius:22px 22px 0 0;display:flex;flex-direction:column;animation:up .32s cubic-bezier(.2,.9,.3,1);border:1px solid var(--line)}
+@media(min-width:700px){.modal{align-items:center}.sheet{border-radius:22px}}
+@keyframes fade{from{opacity:0}}@keyframes up{from{transform:translateY(40px);opacity:0}}
+.sh-head{display:flex;justify-content:space-between;align-items:center;padding:15px 18px;border-bottom:1px solid var(--line)}
+.sh-head h2{font-size:18px}.x{width:34px;height:34px;border-radius:10px;background:#252830;font-size:16px}
+.sh-body{overflow:auto;padding:14px 18px;flex:1}
+.sh-foot{padding:14px 18px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.empty{text-align:center;color:var(--mut);padding:40px 0}
+.ci{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.ci:last-child{border:0}
+.th{width:74px;height:84px;flex:none;border-radius:12px;background:radial-gradient(#4a505b,#2a2d34);overflow:hidden;display:grid;place-items:center}
+.th .tp{width:100%;filter:drop-shadow(0 3px 3px rgba(0,0,0,.4))}.th svg{display:block;width:100%;height:auto}
+.th img{width:100%;height:100%;object-fit:contain}
+.ci .in{flex:1;min-width:0}.ci .nm{font-weight:600;font-size:14.5px;line-height:1.3}
+.ci .mt{font-size:12.5px;color:var(--mut);margin-top:3px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.dot{width:12px;height:12px;border-radius:50%;border:1px solid rgba(255,255,255,.35);display:inline-block}
+.ci .bt{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.qty{display:flex;align-items:center;background:#22252c;border-radius:10px;border:1px solid var(--line)}
+.qty button{width:32px;height:32px;font-size:18px}.qty button[disabled]{opacity:.3}.qty span{min-width:26px;text-align:center;font-weight:600}
+.ci .pr{font-weight:700;color:var(--ac)}
+.del{color:var(--bad);font-size:12.5px;padding:4px 8px}
+.line{display:flex;justify-content:space-between;padding:4px 0;font-size:14.5px}.line.big{font-size:17px;font-weight:700;margin-top:4px}
+.line.big span:last-child{color:var(--ac)}
+.btn{width:100%;height:48px;border-radius:14px;background:linear-gradient(135deg,#f3d089,#d9a032);color:#1b1405;font-weight:700;font-size:16px;margin-top:10px}
+.btn.alt{background:#262a31;color:var(--tx);border:1px solid var(--line);font-weight:600}
+form label{display:block;font-size:13px;color:var(--mut);margin-top:11px}
+form input,form select,form textarea{display:block;width:100%;margin-top:5px;padding:11px 12px;border-radius:11px;background:#111317;border:1px solid var(--line);outline:0;font-size:15px}
+form input:focus,form select:focus,form textarea:focus{border-color:var(--ac)}
+.err{border-color:var(--bad)!important}
+.sum{background:#14161a;border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:13.5px}
+.sum .it{display:flex;justify-content:space-between;gap:10px;padding:3px 0;color:#d6d3cc}
+.pay{margin-top:14px;border-radius:14px;padding:14px;background:linear-gradient(160deg,#2a2112,#1c1810);border:1px solid #6b5420}
+.pay h3{font-size:15px;color:var(--ac);margin-bottom:6px}.pay p{font-size:13.5px;line-height:1.6;color:#e5dfd0}
+.num{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0;background:#0f1013;border-radius:12px;padding:10px 12px;border:1px solid #5a4719}
+.num b{font-size:22px;letter-spacing:1px}.num button{padding:7px 12px;border-radius:9px;background:var(--ac);color:#1b1405;font-weight:700;font-size:13px}
+.steps{padding-left:18px;font-size:13.5px;line-height:1.7;color:#e5dfd0}
+.radios{display:flex;gap:10px;margin-top:6px}
+.radios label{flex:1;margin:0;display:flex;align-items:center;justify-content:center;gap:6px;padding:10px;border:1px solid var(--line);border-radius:11px;background:#111317;color:var(--tx);cursor:pointer}
+.radios input{display:none;width:auto}
+.radios label:has(input:checked){border-color:var(--ac);background:#2a2314;color:var(--ac);font-weight:600}
+.info h3{font-size:15px;color:var(--ac);margin:14px 0 4px}.info p,.info li{font-size:14px;line-height:1.7;color:#ddd9d0}.info ul{padding-left:18px}
+.info a{color:var(--ac)}
+.ok{width:64px;height:64px;border-radius:50%;background:rgba(62,207,142,.15);border:2px solid var(--ok);display:grid;place-items:center;margin:6px auto 10px;font-size:30px;color:var(--ok)}
+pre.ot{background:#111317;border:1px solid var(--line);border-radius:12px;padding:12px;font:13px/1.6 'Hind Siliguri',system-ui;white-space:pre-wrap;color:#d6d3cc;max-height:34dvh;overflow:auto}
+#toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);background:#f3efe8;color:#14161a;padding:10px 18px;border-radius:99px;font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:.3s;z-index:99;box-shadow:0 10px 30px rgba(0,0,0,.4);max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="app">
+ <header class="top">
+  <div class="brand"><span class="mono">JB</span><span>JB Fashion</span></div>
+  <div class="tools">
+   <button class="ib" id="infoBtn" aria-label="তথ্য"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></button>
+   <button class="ib" id="cartBtn" aria-label="ব্যাগ"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg><span id="badge">০</span></button>
+  </div>
+ </header>
+ <div class="main">
+  <div class="stage" id="stage">
+   <div class="rod"></div>
+   <div id="track"></div>
+   <button class="nav prev" id="prev" aria-label="আগের">‹</button>
+   <button class="nav next" id="next" aria-label="পরের">›</button>
+   <div class="hint" id="hint">← সোয়াইপ করুন →</div>
+   <div class="sbar">
+    <div class="chips"><button data-cat="cloth">পোশাক</button><button data-cat="elec">ইলেকট্রনিক্স</button></div>
+    <div class="dots" id="dots"></div>
+   </div>
+  </div>
+  <section class="panel">
+   <div class="pt"><div><div class="cat" id="pCat"></div><h1 id="pName"></h1></div><div class="price" id="pPrice"></div></div>
+   <p class="feat" id="pFeat" title="বিস্তারিত দেখতে চাপুন"></p>
+   <div class="row"><span class="lbl">রঙ: <b id="pColor"></b></span><div class="sws" id="sws"></div></div>
+   <div class="row" id="sizeRow"><span class="lbl">সাইজ:</span><div class="szs" id="szs"></div></div>
+   <button class="add" id="addBtn">ব্যাগে যোগ করুন</button>
+   <div class="admin" id="admin">
+    <b>🛠 অ্যাডমিন: এই রঙের আসল ছবি বসান</b><br>(স্বচ্ছ ব্যাকগ্রাউন্ডের PNG/WebP সবচেয়ে ভালো)<br>
+    <button id="aUp">📷 ছবি আপলোড</button><button id="aUrl">🔗 ছবির লিংক</button><button id="aDel">🗑 মুছুন</button>
+    <input type="file" id="aFile" accept="image/*" hidden>
+   </div>
+  </section>
+ </div>
+</div>
+
+<!-- Cart -->
+<div class="modal" id="mCart"><div class="sheet">
+ <div class="sh-head"><h2>আপনার ব্যাগ</h2><button class="x" data-close>✕</button></div>
+ <div class="sh-body" id="cartBody"></div><div class="sh-foot" id="cartFoot"></div>
+</div></div>
+<!-- Checkout -->
+<div class="modal" id="mCheck"><div class="sheet">
+ <div class="sh-head"><h2>চেকআউট</h2><button class="x" data-close>✕</button></div>
+ <div class="sh-body" id="checkBody"></div>
+</div></div>
+<!-- Done -->
+<div class="modal" id="mDone"><div class="sheet">
+ <div class="sh-head"><h2>অর্ডার প্রস্তুত</h2><button class="x" data-close>✕</button></div>
+ <div class="sh-body" id="doneBody"></div>
+</div></div>
+<!-- Info -->
+<div class="modal" id="mInfo"><div class="sheet">
+ <div class="sh-head"><h2>JB Fashion – তথ্য</h2><button class="x" data-close>✕</button></div>
+ <div class="sh-body info" id="infoBody"></div>
+</div></div>
+<div id="toast"></div>
+
+<script>
+(()=>{'use strict';
+/* =====================================================================
+   ১) সেটিংস — দাম, নম্বর, ডেলিভারি চার্জ এখান থেকে বদলাবেন
+   ===================================================================== */
+const CFG={brand:'JB Fashion',phone:'01334643732',email:'asjoy22369@gmail.com',address:'ঘাটাইল, টাঙ্গাইল, বাংলাদেশ',
+ deliveryIn:100,deliveryOut:150,returnDays:7};
+
+/* প্রতিটি রঙের img: '' এর ভেতরে আসল প্রোডাক্ট ছবির লিংক বা ফাইল পাথ বসান
+   (যেমন img:'images/hoodie-orange.png'). ছবি দিলে অ্যাপ নিজে থেকে ড্রয়িং-এর বদলে ছবি দেখাবে। */
+const PRODUCTS=[
+ {id:'hoodie',cat:'cloth',name:'প্রিমিয়াম হেদার হুডি',price:1250,sizes:true,
+  feat:'১০০% প্রিমিয়াম হেভিওয়েট ফ্লিস কাপড়, ভেতরে নরম ও আরামদায়ক, শীতের জন্য দারুণ, রঙ সহজে নষ্ট হয় না।',
+  colors:[{n:'কমলা',h:'#e0671f',img:''},{n:'বাদামি',h:'#6b4226',img:''},{n:'ছাই',h:'#9a9da1',img:''},{n:'নীল',h:'#2f5fa8',img:''}]},
+ {id:'tee',cat:'cloth',name:'ড্রপ শোল্ডার ওভারসাইজড টি-শার্ট',price:550,sizes:true,
+  feat:'১০০% অর্গানিক কটন, বাতাস চলাচলের উপযোগী আরামদায়ক ফ্যাব্রিক, ট্রেন্ডি ওভারসাইজড ফিট।',
+  colors:[{n:'কালো',h:'#1b1b1d',img:''},{n:'সাদা',h:'#f1f1ee',img:''},{n:'অলিভ গ্রিন',h:'#5c6236',img:''},{n:'নেভি ব্লু',h:'#1c2a4d',img:''}]},
+ {id:'denim',cat:'cloth',name:'স্টাইলিশ ডেনিম জ্যাকেট',price:1650,sizes:true,
+  feat:'টেকসই ও প্রিমিয়াম স্ট্রেচেবল ডেনিম, আধুনিক স্লিম-ফিট ডিজাইন, ক্যাজুয়াল লুকের সাথে সহজেই মানানসই।',
+  colors:[{n:'ডার্ক ব্লু',h:'#1f3556',img:''},{n:'লাইট ওয়াশ ব্লু',h:'#6f94bd',img:''},{n:'কালো',h:'#232426',img:''}]},
+ {id:'polo',cat:'cloth',name:'ক্যাজুয়াল কটন পোলো শার্ট',price:680,sizes:true,
+  feat:'সফট পিকে কটন ফ্যাব্রিক, ঘাম শোষণকারী, সারাদিন পরার জন্য আরামদায়ক, স্মার্ট কলার ডিজাইন।',
+  colors:[{n:'মেরুন',h:'#6d1426',img:''},{n:'সাদা',h:'#f1f1ee',img:''},{n:'কালো',h:'#1b1b1d',img:''},{n:'আকাশী',h:'#7ec3e6',img:''}]},
+ {id:'buds',cat:'elec',name:'অ্যাক্টিভ নয়েজ ক্যান্সেলিং ওয়্যারলেস ইয়ারবাডস',price:1850,sizes:false,
+  feat:'একদম পরিষ্কার সাউন্ড কোয়ালিটি, দীর্ঘস্থায়ী ব্যাটারি ব্যাকআপ (কেসসহ প্রায় ২৪ ঘণ্টা), ঘাম ও হালকা পানির ছিটা প্রতিরোধী।',
+  colors:[{n:'কালো',h:'#1c1c1e',img:''},{n:'সাদা',h:'#f2f2f0',img:''}]},
+ {id:'watch',cat:'elec',name:'অ্যামোলেড ডিসপ্লে স্মার্ট ওয়াচ',price:2450,sizes:false,
+  feat:'উজ্জ্বল এইচডি অ্যামোলেড স্ক্রিন, হার্ট রেট ও ফিটনেস ট্র্যাকিং, কল রিসিভ সুবিধা, ৭ দিন পর্যন্ত ব্যাটারি ব্যাকআপ।',
+  colors:[{n:'কালো',h:'#25262a',img:''},{n:'সিলভার',h:'#c5c9ce',img:''},{n:'রোজ গোল্ড',h:'#d9a38d',img:''}]},
+ {id:'speaker',cat:'elec',name:'মিনি পোর্টেবল ব্লুটুথ স্পিকার',price:1100,sizes:false,
+  feat:'ছোট সাইজে পাওয়ারফুল বেস ও লাউড সাউন্ড, ভ্রমণ ও বাইরে নেওয়ার জন্য সহজে বহনযোগ্য।',
+  colors:[{n:'কালো',h:'#262628',img:''},{n:'লাল',h:'#c4212b',img:''},{n:'নীল',h:'#1e56b8',img:''}]},
+ {id:'pbank',cat:'elec',name:'ফাস্ট চার্জিং পাওয়ার ব্যাংক ১০,০০০ mAh',price:1350,sizes:false,
+  feat:'একসাথে দুটি ডিভাইস চার্জ করার সুবিধা, ২২.৫ ওয়াট সুপার-ফাস্ট চার্জিং সাপোর্ট, নিরাপদ ওভার-চার্জ প্রোটেকশন।',
+  colors:[{n:'কালো',h:'#1f2023',img:''},{n:'সাদা',h:'#f2f2f0',img:''}]}
+];
+const SIZES=['S','M','L','XL'];
+
+/* =====================================================================
+   ২) হেল্পার
+   ===================================================================== */
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+const en=s=>String(s).replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d));
+const money=n=>'৳'+bn(Number(n).toLocaleString('en-US'));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const N=PRODUCTS.length;
+const hex2rgb=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16));
+const mix=(h,t,a)=>{const c=hex2rgb(h),d=hex2rgb(t);return '#'+c.map((v,i)=>Math.round(v+(d[i]-v)*a).toString(16).padStart(2,'0')).join('')};
+function vars(h){const [r,g,b]=hex2rgb(h),l=(.299*r+.587*g+.114*b)/255;
+ return {'--c':h,'--c0':mix(h,'#ffffff',.5),'--c1':mix(h,'#ffffff',.2),'--c2':mix(h,'#000000',.22),'--c3':mix(h,'#000000',.5),'--tx':l>.6?'#26272b':'#f4f4f2'}}
+const setVars=(el,h)=>{const v=vars(h);for(const k in v)el.style.setProperty(k,v[k])};
+const varsCSS=h=>Object.entries(vars(h)).map(([k,v])=>k+':'+v).join(';');
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const getImg=(pid,ci)=>{const p=PRODUCTS.find(x=>x.id===pid);return store.get('jb_img_'+pid+'_'+ci,'')||p.colors[ci].img||''};
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2000)}
+
+/* =====================================================================
+   ৩) রিয়েলিস্টিক প্রোডাক্ট আর্ট (SVG — গ্রেডিয়েন্ট, ছায়া, ফ্যাব্রিক টেক্সচার)
+   ===================================================================== */
+const DEFS=p=>`<defs>
+<linearGradient id="${p}h" x1="0" x2="1" y1="0" y2="0"><stop offset="0" style="stop-color:var(--c2)"/><stop offset=".3" style="stop-color:var(--c)"/><stop offset=".52" style="stop-color:var(--c1)"/><stop offset=".78" style="stop-color:var(--c)"/><stop offset="1" style="stop-color:var(--c2)"/></linearGradient>
+<linearGradient id="${p}v" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".17"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".26"/></linearGradient>
+<radialGradient id="${p}m" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#cfd2d6"/><stop offset="1" stop-color="#666b72"/></radialGradient>
+<linearGradient id="${p}k" x1="0" x2="1"><stop offset="0" stop-color="#e8ebee"/><stop offset=".5" stop-color="#9aa0a8"/><stop offset="1" stop-color="#d7dadf"/></linearGradient>
+<filter id="${p}b" filterUnits="userSpaceOnUse" x="-20" y="-20" width="340" height="380"><feGaussianBlur stdDeviation="4"/></filter>
+<filter id="${p}n" filterUnits="userSpaceOnUse" x="0" y="0" width="300" height="340"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="5"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.3 0 0 0 -.5"/></filter>
+</defs>`;
+const SVG=(p,inner)=>`<svg viewBox="0 0 300 340" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${DEFS(p)}${inner}</svg>`;
+const fold=(p,d,o,w)=>`<path d="${d}" fill="none" stroke="#000" stroke-width="${w}" opacity="${o}" filter="url(#${p}b)" stroke-linecap="round"/>`;
+const lit=(p,d,o,w)=>`<path d="${d}" fill="none" stroke="#fff" stroke-width="${w}" opacity="${o}" filter="url(#${p}b)" stroke-linecap="round"/>`;
+const stc=(d,c='rgba(0,0,0,.32)')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="1.1" stroke-dasharray="3.2 2.6" stroke-linecap="round"/><path d="${d}" transform="translate(0 1.1)" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="1" stroke-dasharray="3.2 2.6" stroke-linecap="round"/>`;
+const cloth=(p,d,extra='',tex='.5')=>`<clipPath id="${p}c"><path d="${d}"/></clipPath><path d="${d}" fill="url(#${p}h)"/>
+<g clip-path="url(#${p}c)"><rect width="300" height="340" fill="url(#${p}v)"/>${extra}<rect width="300" height="340" filter="url(#${p}n)" opacity="${tex}"/></g>
+<path d="${d}" fill="none" stroke="rgba(0,0,0,.4)" stroke-width="1.2" stroke-linejoin="round"/>`;
+const rib=p=>`<pattern id="${p}r" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="2.4" height="5" fill="#000" opacity=".3"/></pattern>`;
+const btn=(p,x,y,r=3.6)=>`<circle cx="${x}" cy="${y+1}" r="${r}" fill="#000" opacity=".35"/><circle cx="${x}" cy="${y}" r="${r}" fill="url(#${p}m)" stroke="rgba(0,0,0,.45)" stroke-width=".7"/>`;
+const ring=p=>`<circle cx="150" cy="22" r="7" fill="none" stroke="url(#${p}k)" stroke-width="2.8"/>`;
+const ART={};
+
+ART.tee=p=>{const d='M118 14C130 30 170 30 182 14L255 40L296 120L248 148L236 120L238 326C200 334 100 334 62 326L64 120L52 148L4 120L45 40Z';
+return SVG(p,`<path d="M118 14C128 4 172 4 182 14C170 30 130 30 118 14Z" fill="var(--c3)"/>`+
+cloth(p,d,fold(p,'M96 150C88 200 98 260 92 328',.18,12)+fold(p,'M206 140C214 200 204 262 210 328',.16,12)+fold(p,'M150 120C140 190 160 250 150 322',.1,16)
++fold(p,'M64 124C60 190 70 260 66 326',.26,8)+fold(p,'M236 124C240 190 230 260 234 326',.26,8)
++lit(p,'M122 60C118 120 128 200 120 290',.14,18)+lit(p,'M30 70L20 112',.12,10)+lit(p,'M268 70L280 112',.12,10)+fold(p,'M118 18C100 40 70 56 50 60',.2,6))+
+`<path d="M118 14C130 30 170 30 182 14" fill="none" stroke="var(--c2)" stroke-width="8" stroke-linecap="round"/><path d="M122 17C133 31 167 31 178 17" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="1.6"/>`+
+stc('M64 46C60 80 64 100 64 122')+stc('M236 46C240 80 236 100 236 122')+stc('M7 114.8L55 142.8')+stc('M293 114.8L245 142.8')+stc('M64 318C100 326 200 326 236 318'))};
+
+ART.polo=p=>{const d='M122 14L178 14L250 40L292 110L246 134L240 120L240 322C200 331 100 331 60 322L60 120L54 134L8 110L50 40Z';
+return SVG(p,cloth(p,d,fold(p,'M92 150C86 200 96 260 90 326',.18,12)+fold(p,'M208 150C214 200 204 260 210 326',.16,12)+fold(p,'M60 124C58 190 66 260 62 322',.26,8)+fold(p,'M240 124C242 190 234 260 238 322',.26,8)
++lit(p,'M118 150C112 200 122 260 116 300',.13,16)
++`<path d="M12 112L52 134" stroke="var(--c2)" stroke-width="11" fill="none"/><path d="M288 112L248 134" stroke="var(--c2)" stroke-width="11" fill="none"/><path d="M12 112L52 134" stroke="#000" stroke-opacity=".25" stroke-width="11" stroke-dasharray="1.5 3" fill="none"/><path d="M288 112L248 134" stroke="#000" stroke-opacity=".25" stroke-width="11" stroke-dasharray="1.5 3" fill="none"/>`)+
+`<path d="M108 18C130 0 170 0 192 18L182 24C166 10 134 10 118 24Z" fill="var(--c3)"/><path d="M134 6L166 6L150 58Z" fill="var(--c3)"/>
+<rect x="141" y="56" width="18" height="98" fill="var(--c)" stroke="rgba(0,0,0,.35)"/><rect x="141" y="56" width="18" height="98" fill="#fff" opacity=".08"/>`+
+stc('M144 60V152')+stc('M156 60V152')+btn(p,150,78)+btn(p,150,106)+btn(p,150,134)+
+`<path d="M102 22L134 6L150 58L128 72Z" fill="url(#${p}h)" stroke="rgba(0,0,0,.45)" stroke-linejoin="round"/><path d="M198 22L166 6L150 58L172 72Z" fill="url(#${p}h)" stroke="rgba(0,0,0,.45)" stroke-linejoin="round"/>
+<path d="M102 22L134 6L150 58L128 72Z" fill="#000" opacity=".1"/><path d="M198 22L166 6L150 58L172 72Z" fill="#fff" opacity=".06"/>`+
+stc('M107 25L129 68')+stc('M193 25L171 68')+stc('M63 318C100 326 200 326 238 318')+stc('M18 108L55 128')+stc('M282 108L245 128'))};
+
+ART.hoodie=p=>{const d='M104 38C88 42 68 50 52 60C36 70 30 104 24 164L14 262C13 270 19 274 27 274L60 276C67 276 70 271 70 264L76 196L76 322L224 322L224 196L230 264C230 271 233 276 240 276L273 274C281 274 287 270 286 262L276 164C270 104 264 70 248 60C232 50 212 42 196 38C186 54 114 54 104 38Z';
+return SVG(p,rib(p)+
+`<path d="M92 46C78 -14 222 -14 208 46C204 64 96 64 92 46Z" fill="url(#${p}h)" stroke="rgba(0,0,0,.4)"/><path d="M92 46C78 -14 222 -14 208 46C204 64 96 64 92 46Z" fill="#000" opacity=".16"/>
+<path d="M108 42C110 14 190 14 192 42C182 56 118 56 108 42Z" fill="var(--c3)"/><path d="M116 40C120 22 180 22 184 40" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="5" filter="url(#${p}b)"/>`+
+cloth(p,d,fold(p,'M40 110C38 170 34 220 32 262',.2,10)+fold(p,'M260 110C262 170 266 220 268 262',.2,10)+lit(p,'M54 82C50 140 46 200 44 250',.12,10)+lit(p,'M250 82C254 140 258 200 256 250',.1,10)
++fold(p,'M108 190C112 240 104 290 110 320',.18,12)+fold(p,'M196 190C200 240 192 290 200 320',.16,12)+lit(p,'M150 70C146 130 156 180 150 200',.1,18)
++`<path d="M76 300H224V322H76Z" fill="var(--c2)"/><path d="M76 300H224V322H76Z" fill="url(#${p}r)"/>
+<path d="M13 250L70 252V278H13Z" fill="var(--c2)"/><path d="M13 250L70 252V278H13Z" fill="url(#${p}r)"/><path d="M287 250L230 252V278H287Z" fill="var(--c2)"/><path d="M287 250L230 252V278H287Z" fill="url(#${p}r)"/>
+<path d="M94 206L206 206L224 292L76 292Z" fill="#000" opacity=".25" filter="url(#${p}b)" transform="translate(0 3)"/>
+<path d="M94 204L206 204L224 292C190 298 110 298 76 292Z" fill="url(#${p}h)" stroke="rgba(0,0,0,.4)"/><path d="M94 204L206 204L224 292C190 298 110 298 76 292Z" fill="url(#${p}v)"/>`)+
+`<path d="M104 38C114 54 186 54 196 38" fill="none" stroke="var(--c2)" stroke-width="6" stroke-linecap="round"/>`+
+stc('M104 42C92 90 82 150 77 196')+stc('M196 42C208 90 218 150 223 196')+stc('M100 212L204 212')+stc('M80 288C110 294 190 294 220 288')+stc('M82 310H218')+
+`<g stroke-linecap="round" fill="none"><path d="M128 52C124 80 128 104 124 126" stroke="#000" stroke-opacity=".3" stroke-width="5" transform="translate(1.5 2)"/><path d="M172 52C176 82 172 108 177 134" stroke="#000" stroke-opacity=".3" stroke-width="5" transform="translate(1.5 2)"/>
+<path d="M128 52C124 80 128 104 124 126" stroke="#ece6d6" stroke-width="3.4"/><path d="M172 52C176 82 172 108 177 134" stroke="#ece6d6" stroke-width="3.4"/>
+<path d="M124 126V136" stroke="#c9c2ae" stroke-width="5"/><path d="M177 134V144" stroke="#c9c2ae" stroke-width="5"/></g>`+
+`<circle cx="128" cy="52" r="3" fill="#2a2a2c" stroke="#999" stroke-width=".8"/><circle cx="172" cy="52" r="3" fill="#2a2a2c" stroke="#999" stroke-width=".8"/>`)};
+
+ART.denim=p=>{const d='M112 16L188 16L242 40C260 50 266 84 272 144L284 270L234 278L226 194L224 304L76 304L74 194L66 278L16 270L28 144C34 84 40 50 58 40Z';
+const th='#c9964f',st=x=>stc(x,'rgba(201,150,79,.9)');
+const pk=(x)=>`<path d="M${x} 104H${x+48}V150H${x}Z" fill="#000" opacity=".12"/>`+st(`M${x+3} 108H${x+45}V146H${x+3}Z`)+`<path d="M${x} 100H${x+48}V118L${x+24} 127L${x} 118Z" fill="url(#${p}h)" stroke="rgba(0,0,0,.4)"/><path d="M${x} 100H${x+48}V118L${x+24} 127L${x} 118Z" fill="#000" opacity=".1"/>`+st(`M${x+3} 103H${x+45}V117L${x+24} 124L${x+3} 117Z`)+btn(p,x+24,116,3);
+return SVG(p,`<pattern id="${p}t" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><rect width="1.5" height="4" fill="#fff" opacity=".12"/></pattern>
+<path d="M104 20C130 2 170 2 196 20L186 28C166 12 134 12 114 28Z" fill="var(--c3)"/>`+
+cloth(p,d,`<rect width="300" height="340" fill="url(#${p}t)"/>`+fold(p,'M96 160C90 220 100 270 94 304',.16,12)+fold(p,'M204 160C210 220 200 270 206 304',.16,12)+fold(p,'M42 120C40 180 36 230 34 268',.2,10)+fold(p,'M258 120C260 180 264 230 266 268',.2,10)
++`<ellipse cx="150" cy="190" rx="62" ry="70" fill="#fff" opacity=".1" filter="url(#${p}b)"/><ellipse cx="40" cy="190" rx="16" ry="40" fill="#fff" opacity=".1" filter="url(#${p}b)"/><ellipse cx="260" cy="190" rx="16" ry="40" fill="#fff" opacity=".1" filter="url(#${p}b)"/>`
++`<path d="M18 252L68 262" stroke="#000" stroke-opacity=".28" stroke-width="12"/><path d="M282 252L232 262" stroke="#000" stroke-opacity=".28" stroke-width="12"/>`,.45)+
+st('M150 52V304')+st('M153 52V304')+st('M64 50C110 72 190 72 236 50')+st('M78 284H222')+st('M82 290H218')+st('M92 224L100 266')+st('M208 224L200 266')+st('M62 46C62 80 70 130 74 190')+st('M238 46C238 80 230 130 226 190')+
+pk(88)+pk(164)+btn(p,150,88,4.3)+btn(p,150,134,4.3)+btn(p,150,180,4.3)+btn(p,150,226,4.3)+btn(p,150,272,4.3)+btn(p,42,262,3.2)+btn(p,258,262,3.2)+
+`<path d="M100 26L136 8L150 62L122 78Z" fill="url(#${p}h)" stroke="rgba(0,0,0,.5)" stroke-linejoin="round"/><path d="M200 26L164 8L150 62L178 78Z" fill="url(#${p}h)" stroke="rgba(0,0,0,.5)" stroke-linejoin="round"/>
+<path d="M100 26L136 8L150 62L122 78Z" fill="#000" opacity=".12"/><path d="M200 26L164 8L150 62L178 78Z" fill="#fff" opacity=".05"/>`+st('M105 29L125 72')+st('M195 29L175 72'))};
+
+ART.buds=p=>{const bud=`<ellipse cx="108" cy="262" rx="26" ry="23" fill="url(#${p}h)"/><path d="M120 270C125 290 121 310 113 318C108 322 100 320 100 314C103 300 101 286 96 274Z" fill="url(#${p}h)"/>
+<ellipse cx="108" cy="262" rx="26" ry="23" fill="url(#${p}v)"/><path d="M120 270C125 290 121 310 113 318C108 322 100 320 100 314C103 300 101 286 96 274Z" fill="url(#${p}v)"/>
+<ellipse cx="128" cy="250" rx="11" ry="9" fill="#17181b"/><ellipse cx="101" cy="253" rx="12" ry="6" fill="#fff" opacity=".28" transform="rotate(-25 101 253)"/><circle cx="112" cy="274" r="2" fill="#000" opacity=".55"/>
+<ellipse cx="108" cy="262" rx="26" ry="23" fill="none" stroke="rgba(0,0,0,.4)"/>`;
+return SVG(p,ring(p)+`<path d="M150 29V51" stroke="#c9cdd2" stroke-width="2"/>
+<rect x="62" y="40" width="176" height="284" rx="16" fill="#fff" fill-opacity=".07" stroke="#fff" stroke-opacity=".3"/><path d="M62 120L130 40H170L62 170Z" fill="#fff" opacity=".07"/>
+<circle cx="150" cy="56" r="5" fill="#0d0e10" stroke="#fff" stroke-opacity=".45"/>
+<text x="150" y="84" text-anchor="middle" font-size="9" fill="#fff" opacity=".6" letter-spacing="2" font-family="Arial,sans-serif">ANC · WIRELESS</text>
+<rect x="88" y="104" width="124" height="96" rx="42" fill="#000" opacity=".4" filter="url(#${p}b)" transform="translate(0 5)"/>
+<rect x="88" y="98" width="124" height="96" rx="42" fill="url(#${p}h)"/><rect x="88" y="98" width="124" height="96" rx="42" fill="url(#${p}v)"/>
+<rect x="88" y="98" width="124" height="96" rx="42" fill="none" stroke="rgba(0,0,0,.4)"/>
+<path d="M90 140H210" stroke="#000" stroke-opacity=".45" stroke-width="1.5"/><path d="M90 142H210" stroke="#fff" stroke-opacity=".22"/>
+<circle cx="150" cy="170" r="3" fill="#6bf08e"/><circle cx="150" cy="170" r="7" fill="#6bf08e" opacity=".3" filter="url(#${p}b)"/>
+<ellipse cx="124" cy="116" rx="26" ry="8" fill="#fff" opacity=".25" transform="rotate(-8 124 116)"/>
+<g>${bud}</g><g transform="translate(300 0) scale(-1 1)">${bud}</g>`)};
+
+ART.watch=p=>SVG(p,ring(p)+`<path d="M150 29V45" stroke="#c9cdd2" stroke-width="2"/>
+<clipPath id="${p}sc"><rect x="107" y="103" width="86" height="126" rx="23"/></clipPath>
+<path d="M118 36H182L180 106H120Z" fill="url(#${p}h)"/><path d="M118 36H182L180 106H120Z" fill="url(#${p}v)"/><circle cx="150" cy="46" r="4" fill="#000" opacity=".55"/>
+<path d="M123 52V104M177 52V104" stroke="rgba(0,0,0,.35)" stroke-dasharray="3 2.5" fill="none"/>
+<path d="M118 232H182L186 316C186 328 176 336 150 336C124 336 114 328 114 316Z" fill="url(#${p}h)"/><path d="M118 232H182L186 316C186 328 176 336 150 336C124 336 114 328 114 316Z" fill="url(#${p}v)"/>
+<path d="M118 232H182L186 316C186 328 176 336 150 336C124 336 114 328 114 316Z" fill="none" stroke="rgba(0,0,0,.4)"/>
+${[262,276,290,304].map(y=>`<circle cx="150" cy="${y}" r="3.4" fill="#000" opacity=".6"/><circle cx="150" cy="${y+1}" r="3.4" fill="none" stroke="#fff" stroke-opacity=".2"/>`).join('')}
+<rect x="98" y="100" width="104" height="144" rx="30" fill="#000" opacity=".45" filter="url(#${p}b)" transform="translate(0 6)"/>
+<rect x="200" y="142" width="9" height="24" rx="3.5" fill="url(#${p}h)" stroke="rgba(0,0,0,.45)"/><rect x="200" y="178" width="6" height="15" rx="3" fill="url(#${p}h)" stroke="rgba(0,0,0,.45)"/>
+<rect x="98" y="94" width="104" height="144" rx="30" fill="url(#${p}h)"/><rect x="98" y="94" width="104" height="144" rx="30" fill="url(#${p}v)"/><rect x="98" y="94" width="104" height="144" rx="30" fill="none" stroke="rgba(0,0,0,.5)"/>
+<rect x="107" y="103" width="86" height="126" rx="23" fill="#050607" stroke="rgba(255,255,255,.12)"/>
+<g clip-path="url(#${p}sc)" font-family="Arial,Helvetica,sans-serif" text-anchor="middle">
+<text x="150" y="132" font-size="10" fill="#ff4d6d">♥ 72</text><text x="150" y="162" font-size="31" font-weight="700" fill="#fff">10:09</text><text x="150" y="177" font-size="8.5" fill="#ff9b3d" letter-spacing="1">THU 12 JUN</text>
+<g fill="none" stroke-width="3.6" stroke-linecap="round" transform="rotate(-90)">
+<circle cx="-203" cy="127" r="11" stroke="#1d2a30"/><circle cx="-203" cy="127" r="11" stroke="#ff3b5c" stroke-dasharray="46 23"/>
+<circle cx="-203" cy="150" r="11" stroke="#1d2a30"/><circle cx="-203" cy="150" r="11" stroke="#9bf24a" stroke-dasharray="34 35"/>
+<circle cx="-203" cy="173" r="11" stroke="#1d2a30"/><circle cx="-203" cy="173" r="11" stroke="#35d0ff" stroke-dasharray="52 17"/></g>
+<path d="M107 135L193 103V148L107 192Z" fill="#fff" opacity=".07"/></g>`);
+
+ART.speaker=p=>SVG(p,`<pattern id="${p}d" width="4.5" height="4.5" patternUnits="userSpaceOnUse"><circle cx="2.25" cy="2.25" r="1.1" fill="#000" opacity=".5"/></pattern>
+<clipPath id="${p}sp"><rect x="82" y="72" width="136" height="196" rx="34"/></clipPath>`+ring(p)+`<path d="M150 29V47" stroke="#c9cdd2" stroke-width="2"/>
+<path d="M126 82C122 44 178 44 174 82" fill="none" stroke="#111214" stroke-width="7" stroke-linecap="round"/><path d="M128 78C126 52 174 52 172 78" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="2"/>
+<rect x="82" y="80" width="136" height="196" rx="34" fill="#000" opacity=".45" filter="url(#${p}b)" transform="translate(0 6)"/>
+<rect x="82" y="72" width="136" height="196" rx="34" fill="url(#${p}h)"/><rect x="82" y="72" width="136" height="196" rx="34" fill="url(#${p}d)"/><rect x="82" y="72" width="136" height="196" rx="34" fill="url(#${p}v)"/>
+<g clip-path="url(#${p}sp)"><rect x="82" y="72" width="136" height="36" fill="#17181b"/><rect x="82" y="232" width="136" height="36" fill="#17181b"/><rect x="82" y="106" width="136" height="2" fill="#000" opacity=".6"/><rect x="82" y="108" width="136" height="1.5" fill="#fff" opacity=".12"/>
+<rect x="82" y="72" width="136" height="12" fill="#fff" opacity=".08"/></g>
+<g fill="#2b2d31" stroke="rgba(255,255,255,.18)"><circle cx="118" cy="92" r="7"/><circle cx="150" cy="92" r="7"/><circle cx="182" cy="92" r="7"/></g>
+<g fill="#cfd2d6" font-family="Arial,sans-serif" font-size="11" text-anchor="middle" font-weight="700"><text x="118" y="96">−</text><text x="150" y="96">⏻</text><text x="182" y="96">+</text></g>
+<circle cx="150" cy="248" r="2.6" fill="#47a6ff"/><circle cx="150" cy="248" r="6" fill="#47a6ff" opacity=".3" filter="url(#${p}b)"/>
+<text x="150" y="182" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="22" fill="#fff" opacity=".8">JB</text><rect x="136" y="190" width="28" height="2" fill="#fff" opacity=".5"/>
+<rect x="92" y="112" width="7" height="116" rx="3.5" fill="#fff" opacity=".16"/><rect x="82" y="72" width="136" height="196" rx="34" fill="none" stroke="rgba(0,0,0,.5)"/>`);
+
+ART.pbank=p=>SVG(p,ring(p)+`<path d="M150 29V57" stroke="#d9d9d9" stroke-width="2"/><circle cx="150" cy="40" r="2.6" fill="#b9b9b9"/>
+<rect x="140" y="52" width="20" height="18" rx="8" fill="var(--c2)" stroke="rgba(0,0,0,.45)"/><circle cx="150" cy="60" r="4" fill="#000" opacity=".65"/>
+<rect x="94" y="72" width="112" height="214" rx="20" fill="#000" opacity=".5" filter="url(#${p}b)" transform="translate(0 6)"/>
+<rect x="94" y="64" width="112" height="214" rx="20" fill="url(#${p}h)"/><rect x="94" y="64" width="112" height="214" rx="20" fill="url(#${p}v)"/>
+<rect x="96.5" y="66.5" width="107" height="209" rx="18" fill="none" stroke="#fff" stroke-opacity=".28"/><rect x="94" y="64" width="112" height="214" rx="20" fill="none" stroke="rgba(0,0,0,.5)"/>
+<g fill="#5cf29a">${[123,141,159,177].map(x=>`<circle cx="${x}" cy="98" r="3.4"/>`).join('')}</g>
+<g fill="#5cf29a" opacity=".35" filter="url(#${p}b)">${[123,141,159,177].map(x=>`<circle cx="${x}" cy="98" r="6"/>`).join('')}</g>
+<g font-family="Arial,Helvetica,sans-serif" text-anchor="middle" style="fill:var(--tx)">
+<text x="150" y="158" font-size="31" font-weight="800" opacity=".92">10000</text><text x="150" y="176" font-size="12" font-weight="700" letter-spacing="3" opacity=".8">mAh</text>
+<rect x="116" y="190" width="68" height="1.5" opacity=".3"/><text x="150" y="212" font-size="10" font-weight="700" opacity=".85" letter-spacing="1">22.5W</text>
+<text x="150" y="228" font-size="7.5" opacity=".6" letter-spacing="1.4">FAST CHARGE · PD · QC</text><text x="150" y="258" font-size="14" font-weight="800" opacity=".45">JB</text></g>
+<rect x="124" y="238" width="52" height="1" style="fill:var(--tx)" opacity=".2"/><rect x="104" y="70" width="6" height="196" rx="3" fill="#fff" opacity=".14"/>`);
+
+/* হ্যাঙ্গার (পোশাকের জন্য কাঠের হ্যাঙ্গার, ইলেকট্রনিক্সের জন্য কর্ড) */
+const hookPath='M150 56V34C150 25 160 20 160 12C160 4 154 0 148 0C142 0 138 5 138 10';
+const hangerCloth=p=>`<svg viewBox="0 0 300 110" aria-hidden="true"><defs><linearGradient id="${p}w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c79b63"/><stop offset=".6" stop-color="#9a6b3a"/><stop offset="1" stop-color="#6e4a26"/></linearGradient>
+<linearGradient id="${p}k" x1="0" x2="1"><stop offset="0" stop-color="#eef0f2"/><stop offset=".5" stop-color="#878d95"/><stop offset="1" stop-color="#d6d9de"/></linearGradient></defs>
+<path d="M150 54C128 58 80 76 36 96C30 99 30 106 38 106H262C270 106 270 99 264 96C220 76 172 58 150 54Z" fill="url(#${p}w)" stroke="rgba(0,0,0,.4)"/>
+<rect x="144" y="46" width="12" height="12" rx="2" fill="url(#${p}k)"/><path d="${hookPath}" fill="none" stroke="url(#${p}k)" stroke-width="3.6" stroke-linecap="round"/></svg>`;
+const hangerCord=p=>`<svg viewBox="0 0 300 110" aria-hidden="true"><defs><linearGradient id="${p}k" x1="0" x2="1"><stop offset="0" stop-color="#eef0f2"/><stop offset=".5" stop-color="#878d95"/><stop offset="1" stop-color="#d6d9de"/></linearGradient></defs>
+<path d="M150 56V34C150 25 160 20 160 12C160 4 154 0 148 0C142 0 138 5 138 10" fill="none" stroke="url(#${p}k)" stroke-width="3.6" stroke-linecap="round"/>
+<path d="M150 50V112" stroke="#e8e1d0" stroke-width="2.2"/><rect x="146" y="44" width="8" height="12" rx="2" fill="url(#${p}k)"/></svg>`;
+
+/* =====================================================================
+   ৪) স্টেজ তৈরি
+   ===================================================================== */
+const stage=$('#stage'),track=$('#track');
+const hangs=[],prods=[],photos=[];
+const sel=PRODUCTS.map(()=>({c:0,s:'M'}));
+PRODUCTS.forEach((p,i)=>{
+ const d=document.createElement('div');d.className='hang '+(p.cat==='cloth'?'cloth':'cord');
+ d.innerHTML=`<div class="hanger">${p.cat==='cloth'?hangerCloth('hg'+i):hangerCord('hg'+i)}</div><div class="prod"><div class="art">${ART[p.id]('a'+i)}</div><img class="photo" alt="${esc(p.name)}" draggable="false"></div>`;
+ track.appendChild(d);hangs.push(d);prods.push($('.prod',d));photos.push($('.photo',d));
+});
+function applyVariant(i,anim){
+ const p=PRODUCTS[i],s=sel[i],el=prods[i],ph=photos[i];setVars(el,p.colors[s.c].h);
+ const img=getImg(p.id,s.c);
+ if(img){el.classList.add('hasimg');if(ph.getAttribute('src')!==img){ph.style.opacity=0;ph.onload=()=>ph.style.opacity=1;ph.onerror=()=>el.classList.remove('hasimg');ph.src=img}}
+ else el.classList.remove('hasimg');
+ if(anim){el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');kick(i,.9)}
+}
+
+/* =====================================================================
+   ৫) পেন্ডুলাম ফিজিক্স + ক্যারাউসেল
+   ===================================================================== */
+let SW=360,SH=500,W=300,S=300,idx=0,pos=0,pv=0,target=0,dragging=false,dragPos=0,axs=0,raf=0,last=0;
+const th=new Float32Array(N),om=new Float32Array(N),w2=Array.from({length:N},(_,i)=>26+(i%4)*3.5);
+const K=110,C=17,KA=.0003,CD=1.7;
+function layout(){
+ const r=stage.getBoundingClientRect();SW=r.width;SH=r.height;
+ W=Math.max(170,Math.min(340,SW*.78,(SH-34-46)/1.42));stage.style.setProperty('--w',W+'px');
+ S=Math.min(SW*.8,W*1.25);target=idx*S;pos=target;pv=0;render();
+}
+function render(){
+ const cx=SW/2-W/2;
+ for(let i=0;i<N;i++){
+  const dx=i*S-pos,ad=Math.abs(dx)/S,e=hangs[i];
+  if(ad>1.75){e.style.visibility='hidden';continue}
+  e.style.visibility='visible';
+  const sc=1-.16*Math.min(ad,1.3),op=1-.42*Math.min(ad,1.3);
+  e.style.opacity=op;e.style.transform=`translate3d(${(cx+dx).toFixed(2)}px,0,0) rotate(${th[i].toFixed(4)}rad) scale(${sc.toFixed(3)})`;
+ }
+}
+function run(){if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}}
+function kick(i,v){om[i]+=v*(Math.random()<.5?-1:1);run()}
+function tick(now){
+ raf=0;const dt=Math.min(.032,(now-last)/1000||.016);last=now;
+ const v0=pv;let ax;
+ if(dragging){const nv=(dragPos-pos)/dt;pos=dragPos;pv+=(nv-pv)*.4;ax=(pv-v0)/dt}
+ else{const n=Math.max(1,Math.ceil(dt/.008)),h=dt/n;for(let k=0;k<n;k++){const a=K*(target-pos)-C*pv;pv+=a*h;pos+=pv*h}ax=(pv-v0)/dt}
+ axs+=(clamp(-ax,-45000,45000)-axs)*.6;           // পিভটের ত্বরণ (আইটেম pos-এর উল্টো দিকে সরে)
+ const n=Math.max(1,Math.ceil(dt/.008)),h=dt/n;let moving=dragging||Math.abs(target-pos)>.3||Math.abs(pv)>2;
+ for(let i=0;i<N;i++){
+  let t=th[i],o=om[i];
+  for(let k=0;k<n;k++){o+=(-w2[i]*t-CD*o+KA*axs)*h;t+=o*h;t=clamp(t,-.75,.75)}
+  th[i]=t;om[i]=o;if(Math.abs(t)>.002||Math.abs(o)>.01)moving=true;
+ }
+ render();
+ if(moving)raf=requestAnimationFrame(tick);else{pos=target;pv=0;axs=0;render()}
+}
+function goTo(i){const n=clamp(i,0,N-1);if(n!==idx){idx=n;updatePanel()}target=idx*S;hideHint();run()}
+let hintGone=false;function hideHint(){if(!hintGone){hintGone=true;$('#hint').classList.add('off')}}
+/* সোয়াইপ / ড্র্যাগ */
+let sx=0,sp=0,samples=[],moved=0;
+stage.addEventListener('pointerdown',e=>{
+ if(e.target.closest('button'))return;
+ dragging=true;sx=e.clientX;sp=pos;samples=[{t:performance.now(),x:e.clientX}];moved=0;
+ try{stage.setPointerCapture(e.pointerId)}catch(_){}run();
+});
+stage.addEventListener('pointermove',e=>{
+ if(!dragging)return;const dx=e.clientX-sx;moved=Math.max(moved,Math.abs(dx));
+ let raw=sp-dx;const max=(N-1)*S;if(raw<0)raw*=.35;else if(raw>max)raw=max+(raw-max)*.35;dragPos=raw;
+ const t=performance.now();samples.push({t,x:e.clientX});while(samples.length>2&&t-samples[0].t>110)samples.shift();
+ if(moved>8)hideHint();
+});
+function endDrag(e){
+ if(!dragging)return;dragging=false;
+ const a=samples[0],b=samples[samples.length-1],dtm=Math.max(16,b.t-a.t),posv=-(b.x-a.x)/dtm*1000;
+ if(moved<7){const h=e.target.closest&&e.target.closest('.hang');if(h){const k=hangs.indexOf(h);if(k>-1&&k!==idx){goTo(k);return}}goTo(idx);return}
+ let n=Math.round((pos+posv*.18)/S);if(n===idx&&Math.abs(posv)>450)n=idx+Math.sign(posv);
+ n=clamp(n,Math.max(0,idx-1),Math.min(N-1,idx+1));pv=posv*.6;goTo(n);
+}
+stage.addEventListener('pointerup',endDrag);stage.addEventListener('pointercancel',endDrag);
+$('#prev').onclick=()=>goTo(idx-1);$('#next').onclick=()=>goTo(idx+1);
+addEventListener('keydown',e=>{if(document.querySelector('.modal.open'))return;if(e.key==='ArrowLeft')goTo(idx-1);if(e.key==='ArrowRight')goTo(idx+1)});
+$$('.chips button').forEach(b=>b.onclick=()=>goTo(PRODUCTS.findIndex(p=>p.cat===b.dataset.cat)));
+$('#dots').innerHTML=PRODUCTS.map((_,i)=>`<button data-i="${i}" aria-label="পণ্য ${bn(i+1)}"></button>`).join('');
+$('#dots').onclick=e=>{const b=e.target.closest('button');if(b)goTo(+b.dataset.i)};
+new ResizeObserver(layout).observe(stage);
+
+/* =====================================================================
+   ৬) প্যানেল (রঙ, সাইজ, ব্যাগে যোগ)
+   ===================================================================== */
+const ADMIN=/admin/i.test(location.hash);
+function updatePanel(){
+ const p=PRODUCTS[idx],s=sel[idx];
+ $('#pCat').textContent=p.cat==='cloth'?'পোশাক কালেকশন':'ইলেকট্রনিক্স কালেকশন';
+ $('#pName').textContent=p.name;$('#pPrice').textContent=money(p.price);$('#pFeat').textContent=p.feat;$('#pFeat').classList.remove('open');
+ $('#sws').innerHTML=p.colors.map((c,k)=>`<button class="sw${k===s.c?' on':''}" style="--sw:${c.h}" data-k="${k}" aria-label="${c.n}" title="${c.n}"></button>`).join('');
+ $('#pColor').textContent=p.colors[s.c].n;
+ $('#sizeRow').style.display=p.sizes?'':'none';
+ $('#szs').innerHTML=SIZES.map(z=>`<button class="sz${z===s.s?' on':''}" data-z="${z}">${z}</button>`).join('');
+ $$('#dots button').forEach((b,i)=>b.classList.toggle('on',i===idx));
+ $$('.chips button').forEach(b=>b.classList.toggle('on',b.dataset.cat===p.cat));
+ $('#prev').disabled=idx===0;$('#next').disabled=idx===N-1;
+ $('#admin').classList.toggle('show',ADMIN);
+}
+$('#pFeat').onclick=e=>e.currentTarget.classList.toggle('open');
+$('#sws').onclick=e=>{const b=e.target.closest('.sw');if(!b)return;sel[idx].c=+b.dataset.k;applyVariant(idx,true);
+ $$('#sws .sw').forEach(x=>x.classList.toggle('on',x===b));$('#pColor').textContent=PRODUCTS[idx].colors[sel[idx].c].n};
+$('#szs').onclick=e=>{const b=e.target.closest('.sz');if(!b)return;sel[idx].s=b.dataset.z;$$('#szs .sz').forEach(x=>x.classList.toggle('on',x===b));kick(idx,.25)};
+$('#addBtn').onclick=()=>{
+ const p=PRODUCTS[idx],s=sel[idx],size=p.sizes?s.s:'';
+ const ex=cart.find(c=>c.pid===p.id&&c.ci===s.c&&c.size===size);
+ if(ex)ex.qty=Math.min(10,ex.qty+1);else cart.push({pid:p.id,ci:s.c,size,qty:1});
+ saveCart();toast('✓ ব্যাগে যোগ হয়েছে');kick(idx,.5);
+};
+/* অ্যাডমিন: আসল ছবি বসানো (শুধু #admin লিংকে দেখা যায়) */
+function fileToData(f){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/webp',.88))};im.onerror=rej;im.src=r.result};r.onerror=rej;r.readAsDataURL(f)})}
+const imgKey=()=>'jb_img_'+PRODUCTS[idx].id+'_'+sel[idx].c;
+$('#aUp').onclick=()=>$('#aFile').click();
+$('#aFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=await fileToData(f);if(store.set(imgKey(),d)){applyVariant(idx,true);toast('ছবি বসানো হয়েছে')}else toast('ছবি বড় — ছোট করে দিন বা লিংক ব্যবহার করুন')}catch(_){toast('ছবি পড়া যায়নি')}e.target.value=''};
+$('#aUrl').onclick=()=>{const u=prompt('ছবির লিংক দিন (https://...):');if(u){store.set(imgKey(),u.trim());applyVariant(idx,true)}};
+$('#aDel').onclick=()=>{store.del(imgKey());applyVariant(idx,true);toast('ছবি মুছে ফেলা হয়েছে')};
+
+/* =====================================================================
+   ৭) শপিং ব্যাগ
+   ===================================================================== */
+let cart=[];try{cart=JSON.parse(store.get('jb_cart_v1','[]'))||[]}catch(e){cart=[]}
+cart=cart.filter(c=>PRODUCTS.some(p=>p.id===c.pid));
+const prod=id=>PRODUCTS.find(p=>p.id===id);
+let tc=0;
+function thumb(c){const p=prod(c.pid),img=getImg(c.pid,c.ci);
+ return img?`<img src="${esc(img)}" alt="">`:`<div class="tp" style="${varsCSS(p.colors[c.ci].h)}">${ART[p.id]('t'+(++tc))}</div>`}
+const subtotal=()=>cart.reduce((a,c)=>a+prod(c.pid).price*c.qty,0);
+const count=()=>cart.reduce((a,c)=>a+c.qty,0);
+function saveCart(){store.set('jb_cart_v1',JSON.stringify(cart));$('#badge').textContent=bn(count());const b=$('#badge');b.classList.add('bump');setTimeout(()=>b.classList.remove('bump'),250);if($('#mCart').classList.contains('open'))renderCart()}
+function renderCart(){
+ const body=$('#cartBody'),foot=$('#cartFoot');
+ if(!cart.length){body.innerHTML='<div class="empty">🛍<br><br>আপনার ব্যাগ খালি আছে।</div>';foot.innerHTML='<button class="btn alt" data-close style="margin:0">কেনাকাটা চালিয়ে যান</button>';return}
+ body.innerHTML=cart.map((c,i)=>{const p=prod(c.pid),col=p.colors[c.ci];
+  return `<div class="ci"><div class="th">${thumb(c)}</div><div class="in"><div class="nm">${p.name}</div>
+  <div class="mt"><span class="dot" style="background:${col.h}"></span>${col.n}${c.size?` • সাইজ: ${c.size}`:''}</div>
+  <div class="bt"><div class="qty"><button data-a="dec" data-i="${i}" ${c.qty<=1?'disabled':''}>−</button><span>${bn(c.qty)}</span><button data-a="inc" data-i="${i}" ${c.qty>=10?'disabled':''}>+</button></div><div class="pr">${money(p.price*c.qty)}</div></div>
+  <button class="del" data-a="del" data-i="${i}">🗑 মুছুন</button></div></div>`}).join('');
+ foot.innerHTML=`<div class="line"><span>পণ্যের মূল্য (${bn(count())} টি)</span><span>${money(subtotal())}</span></div><div class="line" style="color:var(--mut);font-size:13px"><span>ডেলিভারি চার্জ চেকআউটে যোগ হবে</span><span></span></div><button class="btn" id="goCheck">চেকআউট করুন</button>`;
+}
+$('#cartBody').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,a=b.dataset.a;
+ if(a==='inc')cart[i].qty=Math.min(10,cart[i].qty+1);if(a==='dec')cart[i].qty=Math.max(1,cart[i].qty-1);if(a==='del')cart.splice(i,1);saveCart()};
+$('#cartFoot').onclick=e=>{if(e.target.id==='goCheck')openCheckout()};
+
+/* =====================================================================
+   ৮) মডাল
+   ===================================================================== */
+const openM=id=>{$('#'+id).classList.add('open')},closeM=id=>$('#'+id).classList.remove('open');
+$$('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-close]'))m.classList.remove('open')}));
+$('#cartBtn').onclick=()=>{renderCart();openM('mCart')};
+$('#infoBtn').onclick=()=>{
+ $('#infoBody').innerHTML=`<h3>📍 যোগাযোগ</h3><p><b>${CFG.brand}</b><br>ঠিকানা: ${CFG.address}<br>ফোন / বিকাশ / নগদ: <a href="tel:${CFG.phone}">${bn(CFG.phone)}</a><br>ইমেইল: <a href="mailto:${CFG.email}">${CFG.email}</a></p>
+ <h3>🚚 ডেলিভারি চার্জ</h3><ul><li>টাঙ্গাইলের ভেতরে: ${money(CFG.deliveryIn)}</li><li>টাঙ্গাইলের বাইরে (সারা বাংলাদেশ): ${money(CFG.deliveryOut)}</li></ul>
+ <h3>💳 পেমেন্ট নিয়ম</h3><p>ডেলিভারি চার্জ ক্যাশ অন ডেলিভারিতে নেওয়া হয় না — অর্ডারের সময় <b>অগ্রিম</b> বিকাশ বা নগদে <b>${bn(CFG.phone)}</b> নম্বরে Send Money করতে হবে।</p>
+ <h3>↩️ রিটার্ন পলিসি</h3><p>পণ্যে কোনো সমস্যা থাকলে পণ্য পাওয়ার <b>${bn(CFG.returnDays)} দিনের মধ্যে</b> রিটার্ন করা যাবে।</p>`;openM('mInfo')};
+
+/* =====================================================================
+   ৯) চেকআউট
+   ===================================================================== */
+const orderText=(o)=>`🛍️ ${CFG.brand} — নতুন অর্ডার\nঅর্ডার আইডি: ${o.id}\n\nনাম: ${o.name}\nফোন: ${o.phone}\nঠিকানা: ${o.addr}\nডেলিভারি এলাকা: ${o.zone==='in'?'টাঙ্গাইলের ভেতরে':'টাঙ্গাইলের বাইরে'}\n\nপণ্য:\n`+
+ o.items.map((c,i)=>`${bn(i+1)}) ${c.name} — ${c.color}${c.size?', সাইজ '+c.size:''} × ${bn(c.qty)} = ${money(c.total)}`).join('\n')+
+ `\n\nপণ্যের মূল্য: ${money(o.sub)}\nডেলিভারি চার্জ (অগ্রিম পরিশোধিত): ${money(o.del)}\nমোট: ${money(o.sub+o.del)}\n\nঅগ্রিম পেমেন্ট: ${o.method}\nপ্রেরকের নম্বর: ${o.sender}\nTrxID: ${o.trx}\nডেলিভারির সময় পরিশোধযোগ্য: ${money(o.sub)}`+(o.note?`\nনোট: ${o.note}`:'');
+function openCheckout(){
+ if(!cart.length)return toast('ব্যাগ খালি');closeM('mCart');
+ const cu=JSON.parse(store.get('jb_cust','{}')||'{}');
+ $('#checkBody').innerHTML=`<div class="sum" id="sumBox"></div>
+ <form id="cf" novalidate>
+ <label>আপনার নাম<input name="name" autocomplete="name" value="${esc(cu.name||'')}"></label>
+ <label>মোবাইল নম্বর<input name="phone" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX" value="${esc(cu.phone||'')}"></label>
+ <label>পূর্ণ ঠিকানা (গ্রাম/মহল্লা, থানা, জেলা)<textarea name="addr" rows="2" autocomplete="street-address">${esc(cu.addr||'')}</textarea></label>
+ <label>ডেলিভারি এলাকা<select name="zone"><option value="in">টাঙ্গাইলের ভেতরে — ${money(CFG.deliveryIn)}</option><option value="out">টাঙ্গাইলের বাইরে (সারা বাংলাদেশ) — ${money(CFG.deliveryOut)}</option></select></label>
+ <div class="pay" id="payBox"></div>
+ <label>কোথায় টাকা পাঠিয়েছেন?</label>
+ <div class="radios"><label><input type="radio" name="method" value="বিকাশ" checked>বিকাশ</label><label><input type="radio" name="method" value="নগদ">নগদ</label></div>
+ <label>যে নম্বর থেকে পাঠিয়েছেন<input name="sender" inputmode="tel" placeholder="01XXXXXXXXX"></label>
+ <label>ট্রানজ্যাকশন আইডি (TrxID)<input name="trx" autocapitalize="characters" placeholder="যেমন: 9A7B6C5D4E"></label>
+ <label>অতিরিক্ত নোট (ঐচ্ছিক)<input name="note"></label>
+ <button type="submit" class="btn">✅ অর্ডার কনফার্ম করুন</button>
+ </form>`;
+ const f=$('#cf');
+ const upd=()=>{
+  const del=f.zone.value==='in'?CFG.deliveryIn:CFG.deliveryOut,sub=subtotal();
+  $('#sumBox').innerHTML=cart.map(c=>{const p=prod(c.pid);return `<div class="it"><span>${p.name} <small style="color:var(--mut)">(${p.colors[c.ci].n}${c.size?', '+c.size:''}) × ${bn(c.qty)}</small></span><span>${money(p.price*c.qty)}</span></div>`}).join('')+
+  `<div class="line" style="border-top:1px solid var(--line);margin-top:6px;padding-top:8px"><span>পণ্যের মূল্য</span><span>${money(sub)}</span></div><div class="line"><span>ডেলিভারি চার্জ</span><span>${money(del)}</span></div><div class="line big"><span>সর্বমোট</span><span>${money(sub+del)}</span></div>`;
+  $('#payBox').innerHTML=`<h3>⚠️ অগ্রিম ডেলিভারি চার্জ ${money(del)} পাঠাতে হবে</h3>
+  <p>ডেলিভারি চার্জ <b>ক্যাশ অন ডেলিভারিতে নেওয়া হয় না</b>। অর্ডার কনফার্ম করতে আগে নিচের নম্বরে বিকাশ বা নগদে <b>Send Money</b> করুন:</p>
+  <div class="num"><b id="payNum">${bn(CFG.phone)}</b><button type="button" id="copyNum">কপি</button></div>
+  <ol class="steps"><li>বিকাশ/নগদ অ্যাপে <b>Send Money</b> সিলেক্ট করুন</li><li>নম্বর: <b>${bn(CFG.phone)}</b>, টাকা: <b>${money(del)}</b></li><li>পাঠানো শেষে TrxID ও আপনার নম্বর নিচে লিখুন</li></ol>
+  <p style="margin-top:8px">পণ্যের মূল্য <b>${money(sub)}</b> পণ্য হাতে পেয়ে পরিশোধ করবেন।</p>`;
+  $('#copyNum').onclick=()=>copy(CFG.phone,'নম্বর কপি হয়েছে');
+ };
+ f.zone.onchange=upd;upd();
+ f.onsubmit=e=>{e.preventDefault();
+  const v=n=>en(f[n].value).trim(),bad=[];const mark=(n,c)=>{f[n].classList.toggle('err',!c);if(!c)bad.push(n)};
+  const ph=/^01[3-9]\d{8}$/;
+  mark('name',v('name').length>=2);mark('phone',ph.test(v('phone')));mark('addr',v('addr').length>=8);mark('sender',ph.test(v('sender')));mark('trx',v('trx').length>=6);
+  if(bad.length){toast('লাল ঘরগুলো সঠিকভাবে পূরণ করুন');f[bad[0]].focus();return}
+  const del=f.zone.value==='in'?CFG.deliveryIn:CFG.deliveryOut;
+  const o={id:'JB'+Date.now().toString().slice(-8),name:v('name'),phone:v('phone'),addr:f.addr.value.trim(),zone:f.zone.value,del,sub:subtotal(),
+   method:f.method.value==='নগদ'?'নগদ':'বিকাশ',sender:v('sender'),trx:v('trx').toUpperCase(),note:f.note.value.trim(),time:new Date().toISOString(),
+   items:cart.map(c=>{const p=prod(c.pid);return {name:p.name,color:p.colors[c.ci].n,size:c.size,qty:c.qty,total:p.price*c.qty}})};
+  store.set('jb_cust',JSON.stringify({name:o.name,phone:o.phone,addr:o.addr}));
+  try{const all=JSON.parse(store.get('jb_orders','[]'));all.push(o);store.set('jb_orders',JSON.stringify(all))}catch(_){}
+  showDone(o);cart=[];saveCart();closeM('mCheck');
+ };
+ openM('mCheck');
+}
+function showDone(o){
+ const t=orderText(o);
+ $('#doneBody').innerHTML=`<div class="ok">✓</div><p style="text-align:center;font-size:17px;font-weight:700">অর্ডার তৈরি হয়েছে!</p>
+ <p style="text-align:center;color:var(--mut);font-size:13.5px;margin:4px 0 12px">অর্ডার আইডি: <b style="color:var(--ac)">${o.id}</b></p>
+ <p style="font-size:13.5px;line-height:1.6;color:#e5dfd0;background:#2a2112;border:1px solid #6b5420;padding:10px 12px;border-radius:12px">⚠️ অর্ডারটি আমাদের কাছে পৌঁছাতে নিচের বাটন দিয়ে <b>ইমেইল বা SMS পাঠান</b>। আমরা পেমেন্ট যাচাই করে অর্ডার কনফার্ম করব।</p>
+ <pre class="ot" style="margin-top:12px">${esc(t)}</pre>
+ <a class="btn" style="display:grid;place-items:center;text-decoration:none" href="mailto:${CFG.email}?subject=${encodeURIComponent('অর্ডার '+o.id+' — '+CFG.brand)}&body=${encodeURIComponent(t)}">📧 ইমেইলে অর্ডার পাঠান</a>
+ <a class="btn alt" style="display:grid;place-items:center;text-decoration:none" href="sms:${CFG.phone}?body=${encodeURIComponent(t)}">💬 SMS-এ অর্ডার পাঠান</a>
+ <button class="btn alt" id="cpOrder">📋 অর্ডার কপি করুন</button>
+ <p style="text-align:center;color:var(--mut);font-size:12.5px;margin-top:12px">রিটার্ন: পণ্য পাওয়ার ${bn(CFG.returnDays)} দিনের মধ্যে | ফোন: ${bn(CFG.phone)}</p>`;
+ $('#cpOrder').onclick=()=>copy(t,'অর্ডারের তথ্য কপি হয়েছে');openM('mDone');
+}
+function copy(t,msg){
+ const ok=()=>toast(msg);
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,fb);else fb();
+ function fb(){const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity=0;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(_){toast('কপি করা যায়নি')}a.remove()}
+}
+
+/* =====================================================================
+   ১০) শুরু
+   ===================================================================== */
+PRODUCTS.forEach((_,i)=>applyVariant(i,false));
+$('#badge').textContent=bn(count());
+updatePanel();layout();
+for(let i=0;i<N;i++)om[i]=(i%2?1:-1)*.5;run();
+})();
+</script>
+</body>
+</html>
+```
